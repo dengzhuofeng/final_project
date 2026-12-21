@@ -1,6 +1,43 @@
 # 验收记录
 
+## 环境与版本
+
+- 记录日期：2026-12-21。
+- Python：3.12.10（python.org 官方 Windows 安装包，数字签名验证有效，`py -3.12 --version` 已确认）。
+- Git：2.56.0。
+- 代码版本：`student.py` 提交 `7ff78d3`，分支 `my-switch`。
+- PR：https://github.com/jwentong/final_project/pull/8 （目标 `jwentong/final_project:main`，状态 Open）。
+
+## 验收结果
+
 |场景|预期|实际|命令及证据路径|提交编号|
 |---|---|---|---|---|
+|公开功能测试|30/30，基础功能 50.00/50|通过 30/30，基础功能 50.00/50|`py -3.12 -B run_public_tests.py`；输出见 `student_tests/evidence/public_30_of_30.txt`|7ff78d3|
+|指定节点基本交换与结果去重|注册 A/B 后 `discover math` 得到 A、B；T1 指定 A 启动；回执只交付一次；active 最终为空；前后快照正确|全部符合|`py -3.12 -B -m unittest discover -s student_tests -v` 的 `test_basic_exchange_and_duplicate_receipt`；输出见 `student_tests/evidence/after_7ff78d3.txt`|7ff78d3|
+|自测：容量、排队、取消|满载排队；释放后重新调度；取消释放占用|通过|`test_capacity_queue_release_and_cancel`（同上）|7ff78d3|
+|自测：故障改派与旧回执|下线后立即改派；旧执行节点回执忽略|通过|`test_offline_reroute_and_stale_receipt_ignored`（同上）|7ff78d3|
+|自测：依赖与并行汇合|前驱都成功后才启动汇合任务|通过|`test_parallel_dependencies_join_after_both_complete`（同上）|7ff78d3|
+|自测：截止、重复请求、迟到回执|截止时刻到期；重复请求忽略；迟到回执忽略|通过|`test_deadline_duplicate_request_and_late_receipt`（同上）|7ff78d3|
+|自测：重复注册保留占用|重复注册不释放占用；查询含忙节点；扩容后调度等待任务|通过|`test_register_preserves_busy_and_queries_include_busy`（同上）|7ff78d3|
+|自测全集|至少 3 个，全部通过|6 个，全部通过|`py -3.12 -B -m unittest discover -s student_tests -v`；证据 `student_tests/evidence/after_7ff78d3.txt`|7ff78d3|
+|大规模模拟（H2）|100 节点、2000 请求，四种策略无协议错误|全部完成，合计约 4.04 s|`py -3.12 -B demo.py --group 2 --size 2000 --seed 42`|7ff78d3|
+|PR 检查|目标 main、标题格式正确、保持开放|PR #8 为 Open，base `jwentong:main`，head `dengzhuofeng:my-switch`，标题符合要求|https://github.com/jwentong/final_project/pull/8|7ff78d3|
 
-记录两次测试先失败后通过的过程及剩余问题。
+## 先失败后通过记录
+
+这 6 个自测在 `student.py` 实现完成后补充。为保留真实的先失败后通过证据，使用 `git show 1aa8ac1:student.py` 加载实现前的占位版本，再运行与当前相同的测试集：
+
+- 实现前（`1aa8ac1`）：6 tests，6 failures，0 errors；完整输出见 `student_tests/evidence/before_1aa8ac1.txt`。
+- 实现后（`7ff78d3`）：6 tests，OK；完整输出见 `student_tests/evidence/after_7ff78d3.txt`。
+
+重点展示的两项：
+
+1. `test_basic_exchange_and_duplicate_receipt`：实现前因 `step()` 返回 `None` 而失败；实现后通过。
+2. `test_offline_reroute_and_stale_receipt_ignored`：实现前失败；实现后通过。
+
+## 剩余问题与待办
+
+- [ ] `frontend/` 操作台。
+- [ ] `results/` 实验脚本、原始数据与四张对照图；`custom` 策略调优。
+- [ ] `report/REPORT.docx` 报告。
+- [ ] GitHub Actions：PR #8 的 `AgentSwitch submission` 工作流对提交 `7ff78d3` 的状态为 `action_required`（首次 fork PR 等待维护者批准运行），目前没有机器人评论；本地测试输出与提交号已保存，按 README 的说明等待或继续后续提交。
