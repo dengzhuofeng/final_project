@@ -11,8 +11,8 @@
 
 - 仓库：`C:\Users\MECHEVO\Desktop\现代交换原理\final_project`，`origin` 指向 `github.com/dengzhuofeng/final_project.git`，当前分支 `my-switch`。
 - 本机：Git 2.56.0；Python 3.12.10 已安装并用于复验（另有 Python 3.13.17）。
-- 已完成：fork、clone、切到 `my-switch`；SPEC/PLAN；`student.py` 实现与公开测试 30/30；6 个自拟测试及先失败后通过证据；四张实验图、原始数据与脚本；PR #8 已创建并对 `6d7ce69` 收到 30/30 机器人评论（后续提交自动更新 PR）。
-- 待完成：`frontend/` 操作台；`report/REPORT.docx`；截止前最终核对与纸质报告；`custom` 调优可结合 `results/` 数据继续。
+- 已完成：fork、clone、切到 `my-switch`；SPEC/PLAN；`student.py` 实现与公开测试 30/30；6 个自拟测试及先失败后通过证据；四张实验图、原始数据与脚本；`report/REPORT.docx`（13 页）；PR #8 已创建并对 `d2787393` 收到 30/30 机器人评论（后续提交自动更新 PR）。
+- 待完成：`frontend/` 操作台；截止前最终核对与纸质报告；`custom` 调优可结合 `results/` 数据继续。
 
 ## 3. 里程碑（建议日程）
 
@@ -50,7 +50,7 @@
 | T13 实验脚本与原始数据 | T9 | `results/run_experiments.py` | `py -3.12 results/run_experiments.py` 生成 CSV/JSON，固定种子与参数 | 已完成（2026-12-23） |
 | T14 四张图与趋势分析 | T13 | `results/plot_results.py`、`results/figures/` | `py -3.12 results/plot_results.py`；坐标轴、单位、图例、无数据说明完整 | 已完成（2026-12-23） |
 | T15 AI 记录与验收证据（持续） | T4–T14 | `docs/AI_LOG.md`、`docs/ACCEPTANCE.md` | 每次 AI 建议记录采纳/拒绝与验证；含两次失败→通过记录 | 进行中 |
-| T16 报告 | T14、T15 | `report/REPORT.docx` | 学校模板五部分完整，附 PR 链接与受测提交号 | 待开始 |
+| T16 报告 | T14、T15 | `report/REPORT.docx` | 学校模板五部分完整，附 PR 链接与受测提交号 | 已完成（2026-12-23，13 页） |
 | T17 最终提交与 PR 检查 | T10、T14、T16 | 全仓库 | `run_public_tests.py` 30/30；`git log -1 --oneline`；PR 保持开放且目标/标题正确 | 待开始 |
 
 ## 5. 实验计划（在 `results/` 中复现）
