@@ -2,7 +2,7 @@
 
 ## 环境与版本
 
-- 记录日期：2026-12-21。
+- 记录日期：2026-12-21；实验结果更新：2026-12-23。
 - Python：3.12.10（python.org 官方 Windows 安装包，数字签名验证有效，`py -3.12 --version` 已确认）。
 - Git：2.56.0。
 - 代码版本：`student.py` 提交 `7ff78d3`，分支 `my-switch`。
@@ -21,7 +21,13 @@
 |自测：重复注册保留占用|重复注册不释放占用；查询含忙节点；扩容后调度等待任务|通过|`test_register_preserves_busy_and_queries_include_busy`（同上）|7ff78d3|
 |自测全集|至少 3 个，全部通过|6 个，全部通过|`py -3.12 -B -m unittest discover -s student_tests -v`；证据 `student_tests/evidence/after_7ff78d3.txt`|7ff78d3|
 |大规模模拟（H2）|100 节点、2000 请求，四种策略无协议错误|全部完成，合计约 4.04 s|`py -3.12 -B demo.py --group 2 --size 2000 --seed 42`|7ff78d3|
-|PR 检查|目标 main、标题格式正确、保持开放|PR #8 为 Open，base `jwentong:main`，head `dengzhuofeng:my-switch`，标题符合要求|https://github.com/jwentong/final_project/pull/8|7ff78d3|
+|到达率实验（E1）|7 个到达率点 × 4 策略，保留原始数据与图 1|28 行；完成率从 100% 降到约 71–74%，`custom` 在高负载段略优|`py -3.12 -B results/run_experiments.py`；`results/raw/arrival_rate.csv`；`results/figures/fig1_arrival_rate.png`|7ff78d3|
+|节点数实验（E2）|10/15/20/25/30 节点，同时记录平均服务时延和成功率，生成图 2|20 行；完成率约 46–48%→78–81%，平均时延约 19.6–20.4→15.0–15.5 秒|`results/raw/node_count.csv`；`results/figures/fig2_node_count.png`|7ff78d3|
+|故障比例实验（E3）|0–50% 故障节点，记录 t=10 s 离线后的完成率，生成图 3|24 行；基线约 78%→64%，`custom` 约 81%→66%|`results/raw/failure_ratio.csv`；`results/figures/fig3_failure_ratio.png`|7ff78d3|
+|策略成本实验（E4）|四策略单位成功任务成本，生成图 4|4 行；random 5.93、round_robin 5.94、least_load 5.49、custom 4.78|`results/raw/strategy_cost.csv`；`results/figures/fig4_strategy_cost.png`|7ff78d3|
+|辅助场景汇总（E5）|8 类场景 × 4 策略|32 行；`custom` 的平均完成率、归一化时延和成本优于基线，公平性介于 random 与 least_load 之间|`results/raw/strategy_summary.csv`|7ff78d3|
+|实验产物检查|脚本、参数、种子、原始数据、四张图齐全|`run_experiments.py`、`plot_results.py`、`raw/`、`figures/` 与元数据齐全；元数据记录 `student_code_commit=7ff78d3`、seed=42|`py -3.12 -B results/run_experiments.py`；`results/raw/experiment_metadata.json`|7ff78d3|
+|PR 检查|目标 main、标题格式正确、保持开放；机器人评论与最新提交一致|PR #8 为 Open，base `jwentong:main`，head `dengzhuofeng:my-switch`，标题符合要求；机器人对 `6d7ce69` 评论公开评测 30/30（2026-12-21）；后续提交自动更新 PR|https://github.com/jwentong/final_project/pull/8|6d7ce69|
 
 ## 先失败后通过记录
 
@@ -38,6 +44,7 @@
 ## 剩余问题与待办
 
 - [ ] `frontend/` 操作台。
-- [ ] `results/` 实验脚本、原始数据与四张对照图；`custom` 策略调优。
 - [ ] `report/REPORT.docx` 报告。
-- [ ] GitHub Actions：PR #8 的 `AgentSwitch submission` 工作流对提交 `7ff78d3` 的状态为 `action_required`（首次 fork PR 等待维护者批准运行），目前没有机器人评论；本地测试输出与提交号已保存，按 README 的说明等待或继续后续提交。
+- [ ] 截止前最终核对：推送最新提交、确认 PR 仍 Open、机器人评论版本与最新提交一致、按通知提交 A4 双面纸质报告。
+- [x] `results/` 实验脚本、原始数据、元数据与四张对照图（2026-12-23）。
+- [ ] `custom` 策略调优可继续结合 `results/raw/strategy_summary.csv` 进行，当前初版已验证可用。
