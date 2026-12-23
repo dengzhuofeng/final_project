@@ -11,8 +11,8 @@
 
 - 仓库：`C:\Users\MECHEVO\Desktop\现代交换原理\final_project`，`origin` 指向 `github.com/dengzhuofeng/final_project.git`，当前分支 `my-switch`。
 - 本机：Git 2.56.0；Python 3.12.10 已安装并用于复验（另有 Python 3.13.17）。
-- 已完成：fork、clone、切到 `my-switch`；SPEC/PLAN；`student.py` 实现与公开测试 30/30；6 个自拟测试及先失败后通过证据；四张实验图、原始数据与脚本；`report/REPORT.docx`（13 页）；PR #8 已创建并对 `d2787393` 收到 30/30 机器人评论（后续提交自动更新 PR）。
-- 待完成：`frontend/` 操作台；截止前最终核对与纸质报告；`custom` 调优可结合 `results/` 数据继续。
+- 已完成：fork、clone、切到 `my-switch`；SPEC/PLAN；`student.py` 实现与公开测试 30/30；6 个自拟测试及先失败后通过证据；四张实验图、原始数据与脚本；`report/REPORT.docx`（13 页）；`frontend/` 操作台（2026-12-23，Edge 无头交互验证）；PR #8 已创建并对 `d2787393` 收到 30/30 机器人评论（后续提交自动更新 PR）。
+- 待完成：截止前最终核对与纸质报告；`custom` 调优可结合 `results/` 数据继续。
 
 ## 3. 里程碑（建议日程）
 
@@ -46,7 +46,7 @@
 | T9 轮询游标、随机种子与 `custom` 调优 | T5、T8 | `student.py` | 8 组场景四种模式合法运行；记录 rate、latency、cost、fairness | 部分完成（初版已实现并验证；调优依据见 `results/`） |
 | T10 协议与性能自检 | T8、T9 | `student.py` | 标准输出无调试内容；重复运行一致；`group 2 --size 2000`、`group 8 --size 600` 无超时/超限 | 已完成 |
 | T11 自拟测试（≥3，其中 2 个先失败后通过） | T8 | `student_tests/` | `py -3.12 -m unittest discover -s student_tests -v` | 已完成（6 个测试） |
-| T12 操作台 | T8 | `frontend/` | 按 `frontend/README.md` 启动并演示上下线、请求、拓扑、路径、队列、结果 | 待开始 |
+| T12 操作台 | T8 | `frontend/` | 按 `frontend/README.md` 启动并演示上下线、请求、拓扑、路径、队列、结果 | 已完成（2026-12-23） |
 | T13 实验脚本与原始数据 | T9 | `results/run_experiments.py` | `py -3.12 results/run_experiments.py` 生成 CSV/JSON，固定种子与参数 | 已完成（2026-12-23） |
 | T14 四张图与趋势分析 | T13 | `results/plot_results.py`、`results/figures/` | `py -3.12 results/plot_results.py`；坐标轴、单位、图例、无数据说明完整 | 已完成（2026-12-23） |
 | T15 AI 记录与验收证据（持续） | T4–T14 | `docs/AI_LOG.md`、`docs/ACCEPTANCE.md` | 每次 AI 建议记录采纳/拒绝与验证；含两次失败→通过记录 | 进行中 |

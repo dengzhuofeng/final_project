@@ -2,7 +2,7 @@
 
 ## 环境与版本
 
-- 记录日期：2026-12-21；实验结果更新：2026-12-23。
+- 记录日期：2026-12-21；实验结果、报告与操作台更新：2026-12-23。
 - Python：3.12.10（python.org 官方 Windows 安装包，数字签名验证有效，`py -3.12 --version` 已确认）。
 - Git：2.56.0。
 - 代码版本：`student.py` 提交 `7ff78d3`，分支 `my-switch`。
@@ -28,6 +28,7 @@
 |辅助场景汇总（E5）|8 类场景 × 4 策略|32 行；`custom` 的平均完成率、归一化时延和成本优于基线，公平性介于 random 与 least_load 之间|`results/raw/strategy_summary.csv`|7ff78d3|
 |实验产物检查|脚本、参数、种子、原始数据、四张图齐全|`run_experiments.py`、`plot_results.py`、`raw/`、`figures/` 与元数据齐全；元数据记录 `student_code_commit=7ff78d3`、seed=42|`py -3.12 -B results/run_experiments.py`；`results/raw/experiment_metadata.json`|7ff78d3|
 |期末报告|使用学校模板，正文从第 2 页开始，覆盖原理比较、架构与协议、算法、对照实验、AI 协作与独立验证，插入四张图|已完成，共 13 页；封面学号/姓名/专业年级已填；正文含 4 张图与 4 张表；保留签名页空白|`report/REPORT.docx`；渲染检查第 1–13 页|7ff78d3|
+|操作台（frontend/）|启动本地网页操作台；支持发起请求、节点上下线、容量调整、拓扑/路径/负载/队列/结果和真实事件日志|`server.py` 启动成功；API 冒烟测试和 Edge 无头模式/DevTools 协议验证：连续重置后请求、T1 活动、等待队列取消、节点上下线、容量调整、“下一事件”、自动运行/暂停、重置；页面截图检查布局|`py -3.12 -B frontend/server.py --port 8765`；`frontend/README.md`；`frontend/index.html`、`frontend/style.css`、`frontend/app.js`|7ff78d3|
 |PR 检查|目标 main、标题格式正确、保持开放；机器人评论与最新提交一致|PR #8 为 Open，base `jwentong:main`，head `dengzhuofeng:my-switch`，标题符合要求；机器人对 `d2787393` 评论公开评测 30/30（2026-12-23）；后续提交自动更新 PR|https://github.com/jwentong/final_project/pull/8|d278739|
 
 ## 先失败后通过记录
@@ -46,6 +47,6 @@
 
 - [x] `results/` 实验脚本、原始数据、元数据与四张对照图（2026-12-23）。
 - [x] `report/REPORT.docx` 报告（2026-12-23，13 页，四图四表）。
-- [ ] `frontend/` 操作台。
-- [ ] 截止前最终核对：推送最新提交、确认 PR 仍 Open、机器人评论版本与最新提交一致、按通知提交 A4 双面纸质报告。
+- [x] `frontend/` 操作台（2026-12-23；Edge 无头交互验证通过）。
+- [ ] 截止前最终核对：推送最新提交、确认 PR 仍 Open、机器人评论版本与最新提交一致、按通知提交 A4 双面纸质报告；签名页按通知另行留存或提交。
 - [ ] `custom` 策略调优可继续结合 `results/raw/strategy_summary.csv` 进行，当前初版已验证可用。
